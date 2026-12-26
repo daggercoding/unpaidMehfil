@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/**
+ * UnpaidMehfil Global Styles & Theme Token System
+ * -----------------------------------------------------------------------------
+ * All surfaces, borders, text, accents, and ambient glows read from CSS custom
+ * properties applied to `:root` (controlled by ThemeContext.jsx).
+ * Switching between Dark, Light, and Custom themes updates these variables live
+ * without re-mounting React trees or duplicating Tailwind class names.
+ */
+
+:root,
+[data-theme='dark'] {
+  --bg-primary: #0b0a10;
+  --bg-surface: rgba(22, 19, 33, 0.72);
+  --bg-surface-strong: rgba(22, 19, 33, 0.9);
+  --bg-surface-hover: rgba(255, 255, 255, 0.08);
+  --bg-nav: rgba(11, 10, 16, 0.84);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f8f7fb;
+  --text-secondary: #b6b2c6;
+  --text-muted: #7f7a92;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --accent-text: #14131c;
+  --glow-secondary: #7c3aed;
+  --glow-secondary-soft: rgba(124, 58, 237, 0.24);
+  --glow-accent-soft: rgba(245, 158, 11, 0.16);
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg-primary: #f6f4ef;
+  --bg-surface: rgba(255, 255, 255, 0.76);
+  --bg-surface-strong: rgba(255, 255, 255, 0.94);
+  --bg-surface-hover: rgba(20, 19, 28, 0.06);
+  --bg-nav: rgba(246, 244, 239, 0.88);
+  --border-subtle: rgba(20, 19, 28, 0.1);
+  --border-strong: rgba(20, 19, 28, 0.18);
+  --text-primary: #14131c;
+  --text-secondary: #4e4a5f;
+  --text-muted: #77728a;
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+  --accent-text: #ffffff;
+  --glow-secondary: #7c3aed;
+  --glow-secondary-soft: rgba(124, 58, 237, 0.12);
+  --glow-accent-soft: rgba(217, 119, 6, 0.12);
+  --shadow-color: rgba(20, 19, 28, 0.12);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+/* Ambient Mehfil backdrop — subtle dual radial glow behind translucent cards */
+.mehfil-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 48% at 14% 6%, var(--glow-secondary-soft), transparent 72%),
+    radial-gradient(ellipse 62% 46% at 88% 18%, var(--glow-accent-soft), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, var(--glow-secondary-soft), transparent 75%),
+    var(--bg-primary);
+  transition: background 240ms ease;
+}
+
+/* Reusable glassmorphism surface helpers */
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-panel-strong {
+  background: var(--bg-surface-strong);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 12px 36px var(--shadow-color);
+}
+
+.glass-nav {
+  background: var(--bg-nav);
+  border-top: 1px solid var(--border-subtle);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* iOS safe-area spacing helpers (respects iPhone notch & home indicator) */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+/* Extra bottom clearance on main scroll areas so MiniPlayer + BottomNav never cover content */
+.pb-player-safe {
+  padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
+}
+
+/* Styled range input (seek bar) matching the active theme accent */
+.mehfil-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.mehfil-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  transition: transform 140ms ease;
+}
+
+.mehfil-range::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+}
+
+.mehfil-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* Clean custom scrollbars on desktop */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Slide-up animation for NowPlayingModal and bottom sheets */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toast pop-in animation */
+@keyframes toastIn {
+  from {
+    transform: translate(-50%, 10px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 200ms ease-out;
+}
